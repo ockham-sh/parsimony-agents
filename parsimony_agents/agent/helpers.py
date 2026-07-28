@@ -107,8 +107,8 @@ def render_connector_skills(
     included when its package contributed at least one connector to the bound bundles, resolved
     from each connector's defining module. ``parsimony`` itself is always included alongside
     whatever provider packages the bundles resolve to — any agent with at least one bound
-    connector is using the library, so its own skill (route→inspect→search→fetch, ranking-trio
-    semantics) always applies; this is the same file a coding agent installs via
+    connector is using the library, so its own skill (route→inspect→search→fetch,
+    ``score`` / ``search_detail`` semantics) always applies; this is the same file a coding agent installs via
     ``npx skills add ockham-sh/parsimony``, read here through the wheel instead of the git repo.
     Each body is emitted with its YAML frontmatter stripped (that is file-host discovery
     metadata, not prompt content), deduped by skill directory name and sorted so the block is

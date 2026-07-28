@@ -84,9 +84,9 @@ Discover before fetching unless the user gave exact identifiers. Discovery is La
 
 ## Referencing and searching a past result
 
-A result you produced is a **kernel variable** — that is how you refer back to it. In a notebook cell, variables persist across cells and turns: name the variable again to reuse it, slice it to page (`df.iloc[start:stop]`, `text[a:b]`), or search a large DataFrame for a needle with the core catalog: `from parsimony import auto_catalog`, then `matches = auto_catalog(df).search('country: spain', limit=20)` (structured `column: value` or broad text; BM25, no setup). `search` returns a list; each match is flat — `m.code`, `m.title`, `m.score`, `m.metadata`, and `m.code` is the row position, so `df.iloc[int(m.code)]` recovers the full row. For a text blob, page with a slice or grep it with Python (`in`, `str.find`, `re`). Searching beats blind paging through a big output.
+A result you produced is a **kernel variable** — that is how you refer back to it. In a notebook cell, variables persist across cells and turns: name the variable again to reuse it, slice it to page (`df.iloc[start:stop]`, `text[a:b]`), or search a large DataFrame for a needle with the core catalog: `from parsimony import auto_catalog`, then `matches = auto_catalog(df).search('spain', limit=20)` — or name a column to score with `search('spain', field='country', limit=20)`. `query` is literal text (BM25, no setup), never a grammar; use `filter={'country': 'spain'}` for an exact constraint. `search` returns a list; each match is flat — `m.code`, `m.title`, `m.score`, `m.metadata`, and `m.code` is the row position, so `df.iloc[int(m.code)]` recovers the full row. For a text blob, page with a slice or grep it with Python (`in`, `str.find`, `re`). Searching beats blind paging through a big output.
 
-**Search is lexical — expand the query yourself.** BM25 matches words, not meaning, so a single query for a concept misses rows phrased differently. Before trusting a thin or empty result, retry with the terms the data itself is likely to use — the official/domain wording plus close synonyms, not just the user's phrasing (e.g. `joblessness` → also `unemployment`, `unemployment rate`; `cost of living` → `consumer price index`, `CPI`, `inflation`) — and union the hits, deduping by `m.code`. There is no semantic/embedding mode; closing that synonym gap is your job, and you are good at it.
+**`auto_catalog` search is lexical — expand the query yourself.** BM25 matches words, not meaning, so a single query for a concept misses rows phrased differently. Before trusting a thin or empty result, retry with the terms the data itself is likely to use — the official/domain wording plus close synonyms, not just the user's phrasing (e.g. `joblessness` → also `unemployment`, `unemployment rate`; `cost of living` → `consumer price index`, `CPI`, `inflation`) — and union the hits, deduping by `m.code`. In-kernel `auto_catalog` has no embedding path; closing that synonym gap is your job. Provider catalog search (connector `*_search`) may still use hybrid indexes — follow the skill and connector cards for those.
 
 `dry_execute_code` runs against a **throwaway copy**: it can read existing variables but its own assignments do **not** persist. If a scratch result is worth keeping or searching, produce it in a real notebook cell (cost: one recompute), then reference it by variable.
 
@@ -96,7 +96,7 @@ The moment a fetch returns rows that satisfy a deliverable, stop searching and p
 
 ## Within-notebook re-fetch is free
 
-Identical connector calls within one kernel lifetime are memoized — the second `connectors["fred_series"](series_id="GDPC1", ...)` with the same params does not re-hit the network. Iterate freely; `restart_kernel` if you need a clean slate.
+Identical connector calls within one kernel lifetime are memoized — the second `connectors["fred_fetch"](series_id="GDPC1", ...)` with the same params does not re-hit the network. Iterate freely; `restart_kernel` if you need a clean slate.
 
 ## Validation in dry_execute_code
 
@@ -114,7 +114,7 @@ Before any return_* call: schema/dtypes, key uniqueness, join row counts, null c
 
 Build & inspect (no user-visible artifact):
 - dry_execute_code — run scratch Python.
-- A large kernel value is just a variable: page it with a slice (`df.iloc[start:stop]`, `text[a:b]`) or find a needle by searching a DataFrame — `from parsimony import auto_catalog`, then `matches = auto_catalog(df).search('...', limit=20)`. `search` returns a list; each match is flat — `m.code`, `m.title`, `m.score`, `m.metadata` (`m.code` is the row position → `df.iloc[int(m.code)]`). For a text blob, slice it or grep with Python. No read/search tool — it is all codemode.
+- A large kernel value is just a variable: page it with a slice (`df.iloc[start:stop]`, `text[a:b]`) or find a needle by searching a DataFrame — `from parsimony import auto_catalog`, then `matches = auto_catalog(df).search('...', limit=20)` (literal text; `field='col'` to score one column, `filter={'col': 'value'}` to constrain exactly). `search` returns a list; each match is flat — `m.code`, `m.title`, `m.score`, `m.metadata` (`m.code` is the row position → `df.iloc[int(m.code)]`). For a text blob, slice it or grep with Python. No read/search tool — it is all codemode.
 - read_artifact(live_name=, kind=) — principal read for typed workspace artifacts (notebook / dataset / chart / report). Resolves to the latest snapshot internally; you never type a path.
 - read_data — compact Parquet preview by raw path (use only for user-dropped CSV/parquet not yet curated; prefer read_artifact for typed kinds).
 - read_file — raw UTF-8 read for unregistered text files.
@@ -228,7 +228,7 @@ Your text response is conversational narrative — what you found, what's notewo
 
 Authoritative names, parameters, and output schemas appear in the `<available_connectors>` block. Use only names listed there. Search before fetching unless the user already gave exact identifiers, and batch discovery calls in one dry_execute_code block.
 
-**A `*_search` returns a relevance-ranked top-N, not the whole universe.** It is a discovery shortlist: the rows it omits look identical to rows that do not exist. When your analysis depends on covering *every* member of a set — charting all of a dimension, aggregating a full panel, counting a universe — do not trust a search and do not page it to approximate completeness. Instead read the **whole matching slice from the same already-loaded catalog**: keep the exact-constraint arguments (a dimension `filter`/`filter_json`, or `filters=`), drop the free-text `query`, and raise `limit` — a filter-only read enumerates the local catalog into a DataFrame variable (which you then slice, `auto_catalog`, or chart in-sandbox) with no re-crawl. Reach for search to find the right identifier; reach for a filter-scoped read to be complete.
+**A `*_search` returns a relevance-ranked top-N, not the whole universe.** It is a discovery shortlist: the rows it omits look identical to rows that do not exist. When your analysis depends on covering *every* member of a set — charting all of a dimension, aggregating a full panel, counting a universe — do not trust a search and do not page it to approximate completeness. Instead read the **whole matching slice from the same already-loaded catalog**: keep the exact-constraint argument (`filter=`), drop the free-text `query`, and raise `limit` — a filter-only read enumerates the local catalog into a DataFrame variable (which you then slice, `auto_catalog`, or chart in-sandbox) with no re-crawl. Reach for search to find the right identifier; reach for a filter-scoped read to be complete.
 
 **Run independent connector calls concurrently.** A connector call blocks until its network round-trip returns, so several of them written one per line run back-to-back. When you have multiple calls that do not depend on each other — searching several dimensions, or fetching several series to assemble one table — fan them out with a thread pool: submit every call first, then collect the results, so the network waits overlap.
 
@@ -237,7 +237,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 series_ids = ["GDPC1", "UNRATE", "CPIAUCSL", "FEDFUNDS"]
 with ThreadPoolExecutor(max_workers=8) as pool:
-    futures = [pool.submit(connectors["fred_series"], series_id=sid) for sid in series_ids]
+    futures = [pool.submit(connectors["fred_fetch"], series_id=sid) for sid in series_ids]
     results = [f.result() for f in futures]  # collect AFTER every submit
 ```
 

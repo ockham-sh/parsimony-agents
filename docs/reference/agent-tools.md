@@ -432,9 +432,10 @@ async def refresh(self, *, context: AgentContext, live_name: str) -> Dataset | C
 There is no dedicated read/search tool. A large kernel value is just a variable, so the agent
 inspects it in code (`dry_execute_code` or a notebook cell): page it with a slice
 (`df.iloc[start:stop]`, `text[a:b]`) or find a needle by searching a DataFrame with the core
-catalog — `from parsimony import auto_catalog; auto_catalog(df).search('country: spain')`
-(structured `column: value` or broad text; BM25, no setup). For a text blob, slice it or grep with
-Python (`in`, `str.find`, `re`).
+catalog — `from parsimony import auto_catalog; auto_catalog(df).search('spain', limit=20)` —
+or name a column with `search('spain', field='country', limit=20)`. `query` is literal text
+(BM25, no setup), never a grammar; use `filter={'country': 'spain'}` for an exact constraint.
+For a text blob, slice it or grep with Python (`in`, `str.find`, `re`).
 
 ## Putting it together
 
