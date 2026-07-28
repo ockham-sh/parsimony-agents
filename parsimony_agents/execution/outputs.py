@@ -201,8 +201,9 @@ class DataFrameObject(BaseOutputObject):
                         total=f"{total_pages} pages ({len(frame)} rows)",
                         how=(
                             "Reference the DataFrame in a notebook cell, then slice it "
-                            "(df.iloc[start:stop]) or, for a needle, search it "
-                            "(auto_catalog(df).search('...'))."
+                            "(df.iloc[start:stop]) or, for a needle, search it with literal "
+                            "text (auto_catalog(df).search('...'), field='col' to score one "
+                            "column, filter={'col': 'value'} to constrain exactly)."
                         ),
                     ),
                 }

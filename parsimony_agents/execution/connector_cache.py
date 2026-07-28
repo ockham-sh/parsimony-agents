@@ -134,7 +134,7 @@ class MemoizingConnectorBundle(Mapping[str, _MemoizingConnector]):
     """Mapping-shaped wrapper around a :class:`Connectors` bundle.
 
     Drop-in replacement for the bundle the executor used to inject:
-    ``connectors["fred_series"](series_id="GDPC1")`` works identically,
+    ``connectors["fred_fetch"](series_id="GDPC1")`` works identically,
     but identical-arg repeats return the cached :class:`Result` without
     re-issuing the network call.
 
