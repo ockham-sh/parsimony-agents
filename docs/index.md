@@ -117,13 +117,13 @@ connectors = FRED.bind(api_key="...") + SDMX
 
 ## Where it fits
 
-Parsimony Agents builds on `parsimony-core`, which provides connectors, results,
+Parsimony Agents builds on `parsimony`, which provides connectors, results,
 and provenance. Data sources come from separately installed `parsimony-*`
 connector packages; the agent library does not depend on a particular provider.
 The Ockham terminal embeds this package as its analysis engine.
 
 The dependency direction is one-way: Parsimony Agents depends on
-`parsimony-core`, but not on connector packages or the terminal. Standalone and
+`parsimony`, but not on connector packages or the terminal. Standalone and
 embedded runs use the same executor storage seam and `.ockham/` artifact layout;
 the host adds concerns such as workspace routing, synchronization, and report
 validation.

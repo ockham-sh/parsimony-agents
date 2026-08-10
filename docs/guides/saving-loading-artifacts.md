@@ -139,7 +139,7 @@ The read functions are the inverse of `.save` and return the curation envelope *
 the live payload, so you get both the metadata and something renderable.
 
 `read_dataset` returns a `(Result, Dataset)` tuple — `Result` is the
-`parsimony` (parsimony-core) result carrying the live dataframe and provenance, and
+`parsimony` (parsimony) result carrying the live dataframe and provenance, and
 `Dataset` is the recovered curation envelope:
 
 ```python

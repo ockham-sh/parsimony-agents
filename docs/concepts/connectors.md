@@ -1,6 +1,6 @@
 # Connectors
 
-A **connector** is how the agent reaches live data. You give the [`Agent`](../reference/agent.md) one or more connector bundles, and the agent's code-execution kernel can call them to fetch DataFrames from external sources — FRED, SDMX, Financial Modeling Prep, or any connector package built on `parsimony-core`.
+A **connector** is how the agent reaches live data. You give the [`Agent`](../reference/agent.md) one or more connector bundles, and the agent's code-execution kernel can call them to fetch DataFrames from external sources — FRED, SDMX, Financial Modeling Prep, or any connector package built on `parsimony`.
 
 This page explains what a connector bundle is, how you bind credentials onto one, how the agent discovers and calls connectors, and how every fetch is memoized within a run and logged with provenance to a content-addressed data-object pool.
 

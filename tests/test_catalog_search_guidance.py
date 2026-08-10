@@ -1,6 +1,6 @@
 """Guard the catalog-search guidance the model reads against removed grammar.
 
-``parsimony-core`` dropped its query-string DSL: ``query`` is literal text, a
+``parsimony`` dropped its query-string DSL: ``query`` is literal text, a
 single index is named with ``field=``, and exact constraints go through one
 composable ``filter=``. Prompts are silently fragile — nothing fails if a
 paragraph keeps teaching a grammar the kernel no longer parses, and the model

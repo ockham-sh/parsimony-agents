@@ -29,7 +29,7 @@ assignees: ""
 ## Environment
 
 - parsimony-agents version:
-- parsimony-core version:
+- parsimony version:
 - Python version:
 - OS:
 - LLM provider / model:

@@ -104,7 +104,7 @@ connectors = FRED.bind(api_key="...") + SDMX
 agent = Agent(model="anthropic/claude-sonnet-5", connectors=connectors)
 ```
 
-See [parsimony-connectors](https://github.com/ockham-sh/parsimony-connectors) for available financial and economic data sources, or use `parsimony-core` to define connectors for internal data.
+See [parsimony-connectors](https://github.com/ockham-sh/parsimony-connectors) for available financial and economic data sources, or use `parsimony` to define connectors for internal data.
 
 ## Code execution
 

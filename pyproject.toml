@@ -21,7 +21,7 @@ classifiers = [
     "Typing :: Typed",
 ]
 dependencies = [
-    "parsimony-core>=0.0.2",
+    "parsimony>=0.0.1,<0.0.2",
     "pydantic>=2.11.1,<3",
     "pandas>=2.3.3,<3",
     "numpy>=1.24.0,<3",
@@ -46,8 +46,8 @@ documents = [
     "python-pptx>=1.0.0,<2",
 ]
 examples = [
-    "parsimony-fred>=0.0.2",
-    "parsimony-fmp>=0.0.2",
+    "parsimony-fred>=0.0.2,<0.0.3",
+    "parsimony-fmp>=0.0.2,<0.0.3",
     "python-dotenv>=1.2.2",
 ]
 all = ["parsimony-agents[sql,display,documents]"]
@@ -74,7 +74,7 @@ warn_unused_ignores = true
 ignore_missing_imports = true
 
 [tool.uv.sources]
-parsimony-core = { path = "../parsimony", editable = true }
+parsimony = { path = "../parsimony", editable = true }
 parsimony-fred = { path = "../parsimony-connectors/packages/fred", editable = true }
 parsimony-sdmx = { path = "../parsimony-connectors/packages/sdmx", editable = true }
 parsimony-fmp = { path = "../parsimony-connectors/packages/fmp", editable = true }

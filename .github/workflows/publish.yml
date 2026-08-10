@@ -31,7 +31,7 @@ jobs:
         run: |
           set -euo pipefail
           # Gate publish on the combination a user actually installs: a venv with
-          # no source tree resolves parsimony-core + the example connectors from
+          # no source tree resolves parsimony + the example connectors from
           # PyPI. The examples extra installs the published connectors so load_all()
           # exercises connector discovery against the real dependency graph, not
           # just a bare import. Mirrors the release gate in parsimony-connectors /

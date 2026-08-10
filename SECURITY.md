@@ -29,7 +29,7 @@ We will coordinate with you on disclosure timing. We follow responsible disclosu
 ## Scope
 
 This policy covers the open-source packages:
-- `parsimony` (parsimony-core)
+- `parsimony` (parsimony)
 - `parsimony-agents`
 - `parsimony-connectors` (parsimony-*)
 

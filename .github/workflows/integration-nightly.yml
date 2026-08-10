@@ -7,7 +7,7 @@ name: Integration (nightly)
 # i.e. everything built from source rather than from PyPI.
 #
 # parsimony-agents is the most-downstream framework repo (depends on
-# parsimony-core + connectors), so it's the natural home for this job.
+# parsimony + connectors), so it's the natural home for this job.
 
 on:
   schedule:
