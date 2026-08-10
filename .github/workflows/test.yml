@@ -6,7 +6,7 @@ on:
   pull_request:
     branches: [main]
 
-# parsimony-core + connectors are pinned to published PyPI versions in
+# parsimony + connectors are pinned to published PyPI versions in
 # pyproject's [project.dependencies]; [tool.uv.sources] overrides them with
 # editable sibling paths for local dev. CI checks the siblings out side-by-side
 # so `uv sync` resolves those paths against the latest trunk. The published-pin
@@ -92,7 +92,7 @@ jobs:
     # platform breakage (a module-level reference to a Linux-only stdlib
     # constant, say) — that class shipped in parsimony-sdmx 0.0.1 as an
     # AttributeError on macOS/Windows (parsimony-connectors#44). This imports
-    # parsimony-agents (and, transitively, parsimony-core) on the two OSes the
+    # parsimony-agents (and, transitively, parsimony) on the two OSes the
     # Linux matrix omits. It runs no pytest and needs no bubblewrap: bwrap is a
     # Linux-only sandbox runtime dependency exercised on demand, never at import.
     # py3.12 only — import-time breakage is not Python-minor specific.

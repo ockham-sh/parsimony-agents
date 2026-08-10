@@ -33,8 +33,18 @@ def _core_skill_body() -> str:
     Any bound connector always pulls this in alongside its package's own skill (if
     any) — see ``render_connector_skills``. Read directly rather than hardcoding the
     text so these tests don't drift when the skill's content is edited.
+
+    Resolves the same two layouts ``render_connector_skills`` does: a wheel install
+    force-includes the repo-root ``skills/`` under the package (``parsimony/skills/``),
+    while an editable/path-source install points at the source tree, where it stays a
+    sibling of the package. Checking only the sibling location passes under a dev
+    install and fails against a real wheel.
     """
-    md = Path(parsimony.__file__).parent.parent / "skills" / "parsimony" / "SKILL.md"
+    pkg_root = Path(parsimony.__file__).parent
+    skills = pkg_root / "skills"
+    if not skills.is_dir():
+        skills = pkg_root.parent / "skills"
+    md = skills / "parsimony" / "SKILL.md"
     text = md.read_text(encoding="utf-8")
     return (text.split("---", 2)[-1] if text.startswith("---") else text).strip()
 

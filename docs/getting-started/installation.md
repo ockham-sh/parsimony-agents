@@ -17,7 +17,7 @@ python --version
 # Python 3.11.x  or  3.12.x
 ```
 
-The `parsimony-core` dependency is installed automatically. It provides the
+The `parsimony` dependency is installed automatically. It provides the
 connector model (`parsimony.connector`) and plugin discovery
 (`parsimony.discover`) used throughout the framework. The package metadata is
 the source of truth for the supported version range.
@@ -34,7 +34,7 @@ pip install parsimony-agents
 ```
 
 This pulls in the runtime dependencies declared in `pyproject.toml` — `pandas`,
-`numpy`, `altair`, `litellm` (the LLM gateway), and `parsimony-core`, among others.
+`numpy`, `altair`, `litellm` (the LLM gateway), and `parsimony`, among others.
 
 The main public API is imported from the top-level `parsimony_agents` package:
 
@@ -65,7 +65,7 @@ syntax (quote the brackets in most shells):
 
 To search a large output, a result is a kernel variable, so an agent searches a
 DataFrame in code with the core catalog
-(`auto_catalog(df).search(...)`, BM25 — in base `parsimony-core`, no extra needed).
+(`auto_catalog(df).search(...)`, BM25 — in base `parsimony`, no extra needed).
 
 Examples:
 

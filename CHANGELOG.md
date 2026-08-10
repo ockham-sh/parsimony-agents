@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+## [0.0.2] - 2026-08-10
+
+### Changed
+
+- Depends on the renamed `parsimony` distribution (was `parsimony-core`), pinned
+  `~=0.0.1`. Connector extras pinned `~=0.0.2`. Import names unchanged.
+
 ## [0.0.2] - 2026-07-30
 
 ### Changed
