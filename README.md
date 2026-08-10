@@ -12,11 +12,6 @@
 
 </div>
 
-
-<p align="center">
-  <img src="docs/assets/parsimony-agents-hero.gif" alt="parsimony-agents: an Agent bound to FRED answers &quot;How has US unemployment changed since 2020?&quot; by fetching the UNRATE series, running code, and publishing a Dataset and a Chart artifact, ending in result.ok = True." width="900" />
-</p>
-
 ---
 
 Parsimony Agents finds data through [Parsimony connectors](https://github.com/ockham-sh/parsimony-connectors), analyzes it by writing and executing Python, and returns the work as reusable artifacts. The producing notebooks and source lineage are persisted with each dataset, chart, and report so the result can be inspected, reused, or refreshed.
